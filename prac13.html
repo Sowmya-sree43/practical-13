@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+
+    .container {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: white;
+      background: red;
+      padding: 5px;
+      font-size: 12px;
+      display: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Student Registration</h2>
+
+  <form id="studentForm" onsubmit="return validateForm()">
+
+    <input type="text" id="enroll" placeholder="Enrollment Number">
+    <div class="error" id="enrollError">Enter valid enrollment number</div>
+
+    <input type="text" id="name" placeholder="Name">
+    <div class="error" id="nameError">Enter your name</div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div class="error" id="emailError">Enter valid email</div>
+
+    <input type="password" id="password" placeholder="Password">
+    <div class="error" id="passError">Password must be at least 6 characters</div>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <div class="error" id="confirmError">Passwords do not match</div>
+
+    <input type="text" id="phone" placeholder="Phone Number">
+    <div class="error" id="phoneError">Enter valid 10-digit number</div>
+
+    <textarea id="address" placeholder="Address"></textarea>
+    <div class="error" id="addressError">Enter your address</div>
+
+    <!-- Gender -->
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <div class="error" id="genderError">Select gender</div>
+
+    <!-- Branch -->
+    <select id="branch">
+      <option value="">Select Branch</option>
+      <option>CSE</option>
+      <option>IT</option>
+      <option>ECE</option>
+      <option>ME</option>
+    </select>
+    <div class="error" id="branchError">Select branch</div>
+
+    <br><br>
+    <button type="submit">Register</button>
+
+  </form>
+</div>
+
+<script>
+function validateForm() {
+
+  let valid = true;
+
+  // Get values
+  let enroll = document.getElementById("enroll").value;
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let confirmPassword = document.getElementById("confirmPassword").value;
+  let phone = document.getElementById("phone").value;
+  let address = document.getElementById("address").value;
+  let branch = document.getElementById("branch").value;
+  let gender = document.querySelector('input[name="gender"]:checked');
+
+  // Reset errors
+  document.querySelectorAll(".error").forEach(e => e.style.display = "none");
+
+  // Enrollment
+  if (enroll === "") {
+    document.getElementById("enrollError").style.display = "block";
+    valid = false;
+  }
+
+  // Name
+  if (name === "") {
+    document.getElementById("nameError").style.display = "block";
+    valid = false;
+  }
+
+  // Email
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    document.getElementById("emailError").style.display = "block";
+    valid = false;
+  }
+
+  // Password
+  if (password.length < 6) {
+    document.getElementById("passError").style.display = "block";
+    valid = false;
+  }
+
+  // Confirm Password
+  if (password !== confirmPassword) {
+    document.getElementById("confirmError").style.display = "block";
+    valid = false;
+  }
+
+  // Phone
+  let phonePattern = /^[0-9]{10}$/;
+  if (!phone.match(phonePattern)) {
+    document.getElementById("phoneError").style.display = "block";
+    valid = false;
+  }
+
+  // Address
+  if (address === "") {
+    document.getElementById("addressError").style.display = "block";
+    valid = false;
+  }
+
+  // Gender
+  if (!gender) {
+    document.getElementById("genderError").style.display = "block";
+    valid = false;
+  }
+
+  // Branch
+  if (branch === "") {
+    document.getElementById("branchError").style.display = "block";
+    valid = false;
+  }
+
+  return valid;
+}
+</script>
+
+</body>
+</html>
